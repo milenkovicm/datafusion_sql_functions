@@ -3,6 +3,7 @@ name = "datafusion_sql_functions"
 version = "0.1.0"
 edition = "2024"
 description = "SQL user defined functions (CREATE FUNCTION ... RETURN <expr>) for Apache DataFusion"
+license = "MIT"
 
 [dependencies]
 async-trait = "0.1"
