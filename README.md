@@ -1,4 +1,4 @@
-# datafusion_sql_functions
+# datafusion_sql_functions [![Basic Flow](https://github.com/milenkovicm/datafusion_sql_functions/actions/workflows/basic.yml/badge.svg)](https://github.com/milenkovicm/datafusion_sql_functions/actions/workflows/basic.yml)
 
 Spark-style SQL user-defined functions for [Apache DataFusion](https://datafusion.apache.org/) 56.
 
@@ -21,12 +21,6 @@ Scalar and aggregate functions are supported. An aggregate body can be any
 expression over aggregates, such as `sum($1) / count($1)`.
 
 ## Getting started
-
-```toml
-[dependencies]
-datafusion = "56"
-datafusion_sql_functions = { path = "../datafusion_sql_functions" }
-```
 
 ```rust
 use datafusion::prelude::SessionContext;
