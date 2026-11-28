@@ -1,6 +1,9 @@
 # datafusion_sql_functions [![Basic Flow](https://github.com/milenkovicm/datafusion_sql_functions/actions/workflows/basic.yml/badge.svg)](https://github.com/milenkovicm/datafusion_sql_functions/actions/workflows/basic.yml)
 
-Spark-style SQL user-defined functions for [Apache DataFusion](https://datafusion.apache.org/) 56.
+Spark-style SQL user-defined functions for [Apache DataFusion](https://datafusion.apache.org/).
+
+> [!WARNING]
+> This is a vibe-coded solution built as a proof of concept. It has not been fully reviewed, so use it with caution.
 
 You define functions in SQL, with a SQL expression as the body:
 
@@ -176,7 +179,7 @@ DROP FUNCTION f;
 
 ### Defining a function
 
-DataFusion 56 already parses and plans `CREATE FUNCTION`. It turns the body
+DataFusion already parses and plans `CREATE FUNCTION`. It turns the body
 into an `Expr` in which arguments are `Expr::Placeholder` values (`$1`, `$2`,
 ...) that carry their declared types. It also rewrites `$name` to the
 matching position and checks that every placeholder refers to a declared
@@ -296,7 +299,7 @@ schema stable.
   - `DISTINCT` or `ORDER BY` inside a call to a SQL aggregate function;
   - table functions (`RETURNS TABLE`, `RETURN SELECT ...`). DataFusion's SQL
     planner rejects these before the factory sees them.
-- `VARCHAR` maps to `Utf8View`, DataFusion 56's default string type, so
+- `VARCHAR` maps to `Utf8View`, DataFusion default string type, so
   `RETURNS VARCHAR` returns `Utf8View`.
 - Replacing a scalar function with an aggregate one of the same name (or the
   other way round) leaves both registered. The factory only has read access to
